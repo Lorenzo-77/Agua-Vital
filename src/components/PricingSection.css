@@ -1,0 +1,66 @@
+.pricing-section {
+  padding: 100px 0;
+  background-color: var(--color-bg-light);
+}
+
+.pricing-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.pricing-header h2 {
+  font-size: 2.5rem;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+  font-weight: 800;
+}
+
+.pricing-header p {
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+}
+
+/* Ajustado para 2 tarjetas centradas */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  max-width: 900px;
+  margin: 0 auto 48px auto;
+  align-items: stretch;
+}
+
+/* Banner de aviso de envase */
+.pricing-deposit-notice {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: var(--color-white);
+  border-left: 4px solid var(--color-secondary);
+  border-radius: var(--radius-md);
+  padding: 24px 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.deposit-content h3 {
+  color: var(--color-primary);
+  font-size: 1.125rem;
+  margin-bottom: 8px;
+}
+
+.deposit-content p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.deposit-content strong {
+  color: var(--color-text-main);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+}
