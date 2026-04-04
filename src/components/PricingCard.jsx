@@ -1,29 +1,36 @@
 import Button from './Button';
 import './PricingCard.css';
 
-export default function PricingCard({ title, unitPrice, promoPrice, promoQty, features, isPopular }) {
-  // Número de WhatsApp configurado
+export default function PricingCard({ title, unitPrice, promoPrice, promoQty, containerPrice, features, isPopular }) {
   const waNumber = "5492664825711";
-  const waMessage = encodeURIComponent(`Hola! Me interesa pedir el ${title}.`);
+  const waMessage = encodeURIComponent(`Hola! Me interesa consultar por: ${title}.`);
 
   return (
     <div className={`pricing-card ${isPopular ? 'popular' : ''}`}>
-      {isPopular && <div className="popular-badge">Más Pedido</div>}
+      {isPopular && <div className="popular-badge">Más Elegido</div>}
       
       <div className="pricing-card-header">
         <h3 className="pricing-title">{title}</h3>
         
-        <div className="pricing-options">
-          <div className="price-option">
-            <span className="price-qty">1 x</span>
-            <span className="price-value">{unitPrice}</span>
-          </div>
-          <div className="price-divider"></div>
-          <div className="price-option promo">
-            <span className="price-qty">Promo 2 x</span>
-            <span className="price-value highlight">{promoPrice}</span>
-          </div>
+        <div className="pricing-main-price">
+          <span className="price-label">Precio Unidad</span>
+          <span className="price-value">{unitPrice}</span>
         </div>
+
+        {/* Renderizado condicional de la promoción */}
+        {promoPrice && (
+          <div className="pricing-promo-box">
+            <span className="promo-tag">Promo 2x</span>
+            <span className="promo-value">{promoPrice}</span>
+          </div>
+        )}
+
+        {/* Renderizado condicional del precio del envase */}
+        {containerPrice && (
+          <div className="container-sale-tag">
+            Venta de envase: <strong>{containerPrice}</strong>
+          </div>
+        )}
       </div>
 
       <ul className="pricing-features">
@@ -43,7 +50,7 @@ export default function PricingCard({ title, unitPrice, promoPrice, promoQty, fe
           className="w-100"
           onClick={() => window.open(`https://wa.me/${waNumber}?text=${waMessage}`, '_blank')}
         >
-          Pedir por WhatsApp
+          Pedir ahora
         </Button>
       </div>
     </div>

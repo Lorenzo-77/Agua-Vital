@@ -12,7 +12,7 @@ export default function OrderSection() {
         <div className="order-box reveal">
           <div className="order-content">
             <h2>Hacé tu pedido ahora</h2>
-            <p>Escríbeme directo por WhatsApp. Coordinamos la entrega a tu domicilio de forma rápida y sencilla.</p>
+            <p>Escribinos directo por WhatsApp. Coordinamos la entrega a tu domicilio de forma rápida y sencilla.</p>
           </div>
           <div className="order-actions">
             <Button 
